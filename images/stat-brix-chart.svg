@@ -1,0 +1,29 @@
+<svg width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 235.525 156.563" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Line 2">
+<path id="Vector 4" d="M14.9752 17.3582L47.6492 19.6117L82.7056 22.4635L116.401 27.2284L148.394 30.9723L184.471 19.6117L221.364 29.3011" stroke="var(--stroke-0, white)" stroke-width="0.636005"/>
+<circle id="Ellipse 41" cx="14.9356" cy="17.2019" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 42" cx="47.4269" cy="18.9311" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 43" cx="115.995" cy="26.7867" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 44" cx="82.6406" cy="22.7024" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 45" cx="148.531" cy="31.1494" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 46" cx="184.426" cy="20.6254" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 47" cx="220.365" cy="29.6639" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<g id="Line 01">
+<path id="Vector 7" d="M48.6704 72.1553L16.6771 62.6254L14.635 17.3583L47.309 19.4004L82.7058 22.4636L115.72 27.2286L148.394 31.3128L184.472 20.0812L220.549 29.6111L221.911 82.0256L185.833 79.3028L150.096 83.387L117.422 79.3028L84.0672 75.2185L48.6704 72.1553Z" fill="url(#paint0_linear_0_15)" fill-opacity="0.28"/>
+<path id="Vector 4_2" d="M16.3368 62.6256L49.0108 72.0265L84.0673 74.8783L117.762 79.6433L149.756 83.3872L186.173 79.6433L222.725 81.7159" stroke="var(--stroke-0, white)" stroke-width="0.636005"/>
+<circle id="Ellipse 41_2" cx="16.2972" cy="62.8092" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 42_2" cx="48.7882" cy="71.3455" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 43_2" cx="117.357" cy="79.2012" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 44_2" cx="84.0021" cy="75.1169" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 45_2" cx="149.893" cy="83.5637" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 46_2" cx="185.787" cy="79.8476" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 47_2" cx="221.727" cy="82.0786" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_15" x1="118.273" y1="83.387" x2="118.273" y2="17.3583" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5DFDD7"/>
+<stop offset="1" stop-color="#379780" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

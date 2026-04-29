@@ -1,0 +1,29 @@
+<svg width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 234.164 145.672" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Line 01">
+<path id="Vector 6" d="M46.9688 40.8425L12.593 15.3159L46.9688 19.0598L82.7059 22.123L116.061 26.888L149.075 30.9722L184.472 34.3758L220.549 40.8425V89.5131L184.472 75.899L149.075 69.4322L116.061 62.2848L82.7059 52.4145L46.9688 40.8425Z" fill="url(#paint0_linear_0_15)" fill-opacity="0.28"/>
+<path id="Vector 4" d="M10.2105 15.7957H16.5706L57.2749 19.6118L98.2972 24.0638L148.735 31.3128L180.66 33.6039L221.364 41.5539" stroke="var(--stroke-0, white)" stroke-width="0.636005"/>
+<circle id="Ellipse 41" cx="12.213" cy="15.1594" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 42" cx="47.427" cy="18.931" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 43" cx="115.996" cy="26.7864" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 44" cx="82.6407" cy="22.7021" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 46" cx="184.426" cy="34.2397" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 47" cx="220.365" cy="41.2358" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<g id="Line 2">
+<circle id="Ellipse 42_2" cx="47.4269" cy="40.0327" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 43_2" cx="115.995" cy="61.5025" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 44_2" cx="82.6406" cy="51.9727" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 45" cx="148.531" cy="69.2688" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 46_2" cx="184.426" cy="75.7628" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+<circle id="Ellipse 47_2" cx="220.365" cy="89.566" r="2.22602" fill="var(--fill-0, #FFFEFE)"/>
+</g>
+<circle id="Ellipse 45_2" cx="148.578" cy="31.4967" r="2.22602" fill="var(--fill-0, white)"/>
+<path id="Vector 5" d="M12.9332 15.9967L47.3089 40.8425L82.3654 52.4145L116.06 61.9444L149.075 69.7726L184.472 76.2393L220.209 89.8535" stroke="var(--stroke-0, white)" stroke-width="0.680708"/>
+<circle id="Ellipse 48" cx="148.394" cy="31.3127" r="4.93513" stroke="var(--stroke-0, #57D4B6)" stroke-width="1.02106"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_15" x1="116.571" y1="15.3159" x2="116.571" y2="89.5131" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5DFDD7"/>
+<stop offset="1" stop-color="#379780" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

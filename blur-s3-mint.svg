@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 2279 1207.33" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Vector 8" opacity="0.3" filter="url(#filter0_f_0_4)">
+<path d="M7 686.13L1133.4 7.00004L1645.41 7L2272 188.101L75.2665 1200.33L7 686.13Z" fill="url(#paint0_linear_0_4)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_4" x="0" y="0" width="2279" height="1207.33" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="3.5" result="effect1_foregroundBlur_0_4"/>
+</filter>
+<linearGradient id="paint0_linear_0_4" x1="1139.5" y1="7" x2="77.3406" y2="767.33" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00FFB9"/>
+<stop offset="1" stop-color="#00C2FF" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh Locker — 퇴근길, 로비에서 만나는 갓 수확한 신선함</title>
+  <meta name="description" content="스마트팜 농산물을 오피스 로비의 Fresh Locker에서 신선하게 수령하는 퇴근길 픽업 서비스">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="styles.css?v=2">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="custom-cursor"></div>
+  <!-- Top scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Hover trigger zone (0-145px) -->
+  <div class="gnb-hover-zone" id="gnbHoverZone" aria-hidden="true"></div>
+
+  <!-- Global Navigation Bar -->
+  <nav class="gnb" id="gnb" data-visible="true">
+    <div class="gnb-inner">
+      <a href="#section-1" class="gnb-brand">Fresh Locker</a>
+
+      <ul class="gnb-menu">
+        <li><a href="#section-1">Home</a></li>
+        <li><a href="#section-3">About</a></li>
+        <li><a href="#section-10">Event</a></li>
+        <li><a href="#section-11">Store</a></li>
+      </ul>
+
+      <div class="gnb-actions">
+        <a href="#" class="gnb-link">Support</a>
+        <a href="#" class="gnb-link">Register</a>
+        <a href="#" class="gnb-btn-login">Log in</a>
+      </div>
+
+      <button class="gnb-hamburger" id="hamburger" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu overlay -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul>
+      <li><a href="#section-1">Home</a></li>
+      <li><a href="#section-3">About</a></li>
+      <li><a href="#section-10">Event</a></li>
+      <li><a href="#section-11">Store</a></li>
+      <li><a href="#">Log in</a></li>
+    </ul>
+  </div>
+
+  <!-- Section indicator dots (right side) -->
+  <nav class="section-dots" id="sectionDots" aria-label="섹션 인디케이터">
+    <a href="#section-1" class="dot active" data-section="1"></a>
+    <a href="#section-3" class="dot" data-section="3"></a>
+    <a href="#section-4" class="dot" data-section="4"></a>
+    <a href="#section-8" class="dot" data-section="8"></a>
+    <a href="#section-9" class="dot" data-section="9"></a>
+    <a href="#section-10" class="dot" data-section="10"></a>
+    <a href="#section-11" class="dot" data-section="11"></a>
+    <a href="#section-12" class="dot" data-section="12"></a>
+  </nav>
+
+  <!-- Snap scroll wrapper -->
+  <main class="snap-wrapper">
+
+    <!-- ===== Section 1 : Hero ===== -->
+    <section class="section section-1" id="section-1">
+      <video class="hero-bg-video" autoplay loop muted playsinline preload="auto" aria-hidden="true">
+        <source src="bg-gradient.mp4" type="video/mp4">
+      </video>
+
+      <!-- Hero overlay SVG — transparent bg, paths visible above video.
+           Each path has a faint "rail" outline + an animated "light" segment that travels
+           left→right along the path (Route-Status-style interaction, but as a glowing
+           segment not a moving circle). Path d-values can be swapped with any SVG. -->
+      <svg class="hero-trace-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <filter id="hero-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3"/>
+          </filter>
+        </defs>
+        <!-- Faint always-visible rails — routed through TEXT-FREE zones only:
+             Path 1: mid band (y=460–660) — sweeps full width below the description
+             Path 2: top sliver (y=30–110) — flows above the brand h1 (text starts y=144)
+             Path 3: lower band (y=640–770) — stays above CTAs (CTAs occupy y=820–864) -->
+        <path class="hero-trace-bg" d="M -120,540 C 240,460 480,660 760,580 S 1180,480 1560,620"/>
+        <path class="hero-trace-bg" d="M -120,90 C 220,40 480,110 760,60 S 1180,30 1560,80"/>
+        <path class="hero-trace-bg" d="M -120,720 C 280,640 540,790 880,720 S 1240,660 1560,780"/>
+        <!-- Animated "light" segments traveling along the same paths -->
+        <path class="hero-trace-light" data-trace="1" d="M -120,540 C 240,460 480,660 760,580 S 1180,480 1560,620"/>
+        <path class="hero-trace-light" data-trace="2" d="M -120,90 C 220,40 480,110 760,60 S 1180,30 1560,80"/>
+        <path class="hero-trace-light" data-trace="3" d="M -120,720 C 280,640 540,790 880,720 S 1240,660 1560,780"/>
+      </svg>
+
+      <div class="section-inner section-1-text">
+        <h1 class="section-1-brand reveal-words">Fresh Locker Service</h1>
+        <p class="section-1-headline reveal-words" data-delay="100">퇴근길, 로비에서 만나는 갓 수확한 신선함.</p>
+        <p class="section-1-desc reveal-words" data-delay="300">
+          원스텝 유통의 새로운 표준. 스마트팜 생산 데이터를 실시간으로<br>
+          동기화하여, 수확 직후의 신선함을 지연 없이 전달합니다.
+        </p>
+      </div>
+
+      <div class="section-inner section-1-cta-wrap">
+        <a href="#section-11" class="btn-cta fade-in" data-delay="600">
+          <span class="btn-cta-label">첫주문 0원 혜택받기</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#section-11" class="btn-ghost fade-in" data-delay="700">
+          <span>내 주변 락커 보기</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Section 2 : Smartfarm partners (logo strip) ===== -->
+    <section class="section section-2" id="section-2">
+      <div class="s2-blur s2-blur-1" aria-hidden="true">
+        <img src="blur-trusted.svg" alt="">
+      </div>
+      <div class="s2-blur s2-blur-2" aria-hidden="true">
+        <img src="blur-trusted-2.svg" alt="">
+      </div>
+      <div class="section-inner section-2-inner">
+        <p class="section-2-eyebrow fade-in">Trusted by the most innovative Smartfarms</p>
+        <div class="logo-grid fade-in stagger-children" data-delay="200">
+          <div class="logo-box"><span class="logo-mark">VERDANT</span></div>
+          <div class="logo-box"><span class="logo-mark">GreenSync</span></div>
+          <div class="logo-box"><span class="logo-mark logo-italic">cropai</span></div>
+          <div class="logo-box"><span class="logo-mark">HarvestHub</span></div>
+          <div class="logo-box"><span class="logo-mark">PureLeaf</span></div>
+          <div class="logo-box"><span class="logo-mark logo-bold">SPROUTLY</span></div>
+          <div class="logo-box"><span class="logo-mark">Agritech</span></div>
+          <div class="logo-box"><span class="logo-mark">FarmCore</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Section 3 : Farm to Table ===== -->
+    <section class="section section-3" id="section-3">
+      <!-- Background gradient blobs (Figma 13:1420 mint, 13:1419 baby blue) -->
+      <div class="s3-blob s3-blob-mint" aria-hidden="true">
+        <img src="blur-s3-mint.svg" alt="">
+      </div>
+      <div class="s3-blob s3-blob-blue" aria-hidden="true">
+        <img src="blur-s3-blue.svg" alt="">
+      </div>
+
+      <!-- Header (above card) — Figma 13:1538 -->
+      <div class="s3-header">
+        <p class="s3-eyebrow reveal-words">Farm to table</p>
+        <h2 class="s3-headline reveal-words" data-delay="100">복잡한 유통 대신, 스마트팜과<br>직접 계약으로 완성한 원스텝 유통구조</h2>
+        <p class="s3-subhead reveal-words" data-delay="300">
+          수확된 채소가 가장 짧은 경로로 도착합니다.<br>
+          신선함이 머무는 시간보다 이동하는 시간이 더 짧아지도록.
+        </p>
+      </div>
+
+      <!-- Glass card — Figma 13:1421 -->
+      <div class="s3-card fade-in" data-delay="500">
+        <!-- 3 step badges — Figma 13:1543 -->
+        <div class="s3-steps">
+          <div class="s3-step">
+            <div class="s3-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 35 28" fill="none" stroke="#111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="0.5" y="0.5" width="34" height="27" rx="2"/>
+                <path d="M0.5 9.5h34M0.5 18.5h34"/>
+                <path d="M8 0.5v27M17.5 0.5v27M27 0.5v27"/>
+              </svg>
+            </div>
+            <div class="s3-step-text">
+              <p class="s3-step-title">Smart Farm</p>
+              <p class="s3-step-sub">수직 재배, 데이터 기반 정밀 수확</p>
+            </div>
+          </div>
+
+          <div class="s3-step">
+            <div class="s3-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 38 34" fill="none" stroke="#111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 1L36.5 9.5v15L19 33L1.5 24.5v-15L19 1z"/>
+                <path d="M1.5 9.5L19 18l17.5-8.5M19 18v15"/>
+              </svg>
+            </div>
+            <div class="s3-step-text">
+              <p class="s3-step-title">Packaging Hub</p>
+              <p class="s3-step-sub">맞춤 손질, 콜드 패키징</p>
+            </div>
+          </div>
+
+          <div class="s3-step">
+            <div class="s3-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 25" fill="none" stroke="#111" stroke-width="1">
+                <rect x="0.5" y="0.5" width="11" height="7"/>
+                <rect x="12.5" y="0.5" width="12" height="7"/>
+                <rect x="25" y="0.5" width="11" height="7"/>
+                <rect x="0.5" y="9.5" width="11" height="7"/>
+                <rect x="12.5" y="9.5" width="12" height="7"/>
+                <rect x="25" y="9.5" width="11" height="7"/>
+                <rect x="0.5" y="18.5" width="11" height="7"/>
+                <rect x="12.5" y="18.5" width="12" height="7"/>
+                <rect x="25" y="18.5" width="11" height="7"/>
+              </svg>
+            </div>
+            <div class="s3-step-text">
+              <p class="s3-step-title">Fresh Locker</p>
+              <p class="s3-step-sub">오피스 로비에서 퇴근길 픽업</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- "9시간" highlight — Figma 13:1599 -->
+        <p class="s3-stat">
+          <span class="s3-stat-text">수확에서 픽업까지, 평균</span>
+          <span class="s3-stat-highlight">9시간</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Section 4 + 5 share one continuous gradient (Figma 13:1422) ===== -->
+    <div class="s4s5-bridge">
+    <!-- ===== Section 4 : How it works (1 section, 4 cycling steps) ===== -->
+    <section class="section section-4" id="section-4">
+      <!-- Decorative cyan curves (Figma 13:1611, 13:1625) -->
+      <div class="hiw-curve hiw-curve-1" aria-hidden="true">
+        <img src="s4-curve-cyan.svg" alt="">
+      </div>
+      <div class="hiw-curve hiw-curve-2" aria-hidden="true">
+        <img src="s4-curve-arc.svg" alt="">
+      </div>
+
+      <div class="section-inner">
+        <div class="hiw-wrap fade-in" data-delay="100">
+
+          <!-- Left panel: typography hierarchy from Figma renewal -->
+          <div class="hiw-left">
+
+            <p class="hiw-eyebrow">How it Works</p>
+
+            <!-- Big "0X" step counter (Figma 13:1594) -->
+            <div class="hiw-counter" aria-hidden="true">
+              <span class="hiw-num-zero">0</span>
+              <div class="slot-col">
+                <div class="slot-inner" id="slotUnits">
+                  <span>1</span>
+                  <span>2</span>
+                  <span>3</span>
+                  <span>4</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active title + description -->
+            <div class="hiw-panes" aria-live="polite">
+              <div class="hiw-pane active" data-pane="0">
+                <h2 class="hiw-title">탐색</h2>
+                <p class="hiw-desc">오늘 수확된 상품과 상태 데이터를<br>확인하고 마음에 드는 채소를 골라보세요.</p>
+              </div>
+              <div class="hiw-pane" data-pane="1">
+                <h2 class="hiw-title">주문</h2>
+                <p class="hiw-desc">블록체인에 기록된 당도·아삭함 지표를<br>확인하고 안심하고 주문하세요.</p>
+              </div>
+              <div class="hiw-pane" data-pane="2">
+                <h2 class="hiw-title">맞춤손질</h2>
+                <p class="hiw-desc">기본 손질, 샐러드용, 볶음용, 국·찌개용 등<br>요리 목적에 맞춰 다듬은 상태로 받아보세요.</p>
+              </div>
+              <div class="hiw-pane" data-pane="3">
+                <h2 class="hiw-title">퇴근길 픽업</h2>
+                <p class="hiw-desc">퇴근 동선 내에 있는 프레시 락커에서<br>신선하게, 간편하게 수령합니다.</p>
+              </div>
+            </div>
+
+            <!-- Auto-advance progress bar (Figma 13:1630 track / 13:1631 fill) + manual nav buttons -->
+            <div class="hiw-progress">
+              <div class="hiw-progress-track" aria-hidden="true">
+                <div class="hiw-progress-fill" id="hiwFill"></div>
+              </div>
+              <div class="hiw-nav" role="group" aria-label="단계 전환">
+                <button class="hiw-nav-btn hiw-nav-prev" type="button" aria-label="이전 단계">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                </button>
+                <button class="hiw-nav-btn hiw-nav-next" type="button" aria-label="다음 단계">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right panel: glass card with two-phone mockup stack -->
+          <div class="hiw-right">
+            <div class="hiw-stage">
+              <!-- Step 01 BACK phone (Figma 13:1744 = image 62, 양배추 detail w/ chart) -->
+              <div class="hiw-phone hiw-phone-back active" data-phone="back" role="img" aria-label="상품 상세 목업">
+                <div class="hiw-phone-screen">
+                  <img class="hiw-phone-content" src="images/phone-back-detail.png" alt="" draggable="false">
+                </div>
+              </div>
+
+              <!-- Step 02 BACK: data-dashboard composition (Figma 13:1664 outer card + 61:2911 + 61:2910 stat cards) -->
+              <div class="hiw-phone hiw-phone-back hiw-data" data-phone="back" role="img" aria-label="주문 단계 — 당도 · 세포 팽창도 데이터 대시보드">
+                <div class="hiw-data-inner">
+                  <!-- 세포 팽창도 (Turgor Pressure Index) — top, full pre-rendered card -->
+                  <img class="hiw-stat-card-img" src="images/Graph2.png" alt="세포 팽창도 (Turgor Pressure Index) — 아삭함 복원력 96%, 수확 24시간 후에도 조직 수분 압력 96% 유지" draggable="false">
+                  <!-- 당도 (Brix) — bottom, full pre-rendered card -->
+                  <img class="hiw-stat-card-img" src="images/Graph1.png" alt="당도 (Brix) — 맛의 농도 1.4배, 일반 과일 대비 영양 밀도 140%" draggable="false">
+                </div>
+              </div>
+              <!-- Steps 03-04: plain full-bleed photos (no phone-frame constraints) -->
+              <img class="hiw-phone hiw-phone-back hiw-photo" data-phone="back" src="images/Section3_3.jpeg" alt="맞춤 손질 단계" draggable="false">
+              <img class="hiw-phone hiw-phone-back hiw-photo" data-phone="back" src="images/Section3_4.jpeg" alt="퇴근길 픽업 단계" draggable="false">
+
+              <!-- Step 01 FRONT phone (Figma 13:1757 = image 1758, 920px 주문 list — auto-scrolls vertically) -->
+              <div class="hiw-phone hiw-phone-front active" data-phone="front" role="img" aria-label="주문 화면 목업">
+                <div class="hiw-phone-screen">
+                  <img class="hiw-phone-content hiw-phone-scroll" src="images/phone-front-list.png" alt="" draggable="false">
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Section 8 : Digital Twin (3D viewer) ===== -->
+    <section class="section section-8" id="section-8">
+      <div class="section-inner">
+        <p class="eyebrow reveal-words">Verified Freshness</p>
+        <h2 class="heading-xl reveal-words" data-delay="100">직접 돌려서 두 눈으로<br>확인하는 신선도</h2>
+        <p class="subheading reveal-words" data-delay="300">
+          드래그해서 채소의 형태와 상태를 360° 살펴볼 수 있어요.
+        </p>
+
+        <div class="viewer-wrap fade-in zoom-in" data-delay="500">
+          <div class="viewer-stage">
+            <div class="viewer-canvas" id="viewerCanvas" aria-label="3D 채소 뷰어">
+              <div class="viewer-skeleton" id="viewerSkeleton">
+                <div class="skeleton-orb"></div>
+                <p>3D 모델 불러오는 중…</p>
+              </div>
+            </div>
+            <div class="viewer-controls" aria-label="3D 뷰어 줌 컨트롤">
+              <button class="viewer-zoom-btn" id="viewerZoomIn" aria-label="확대">+</button>
+              <button class="viewer-zoom-btn" id="viewerZoomOut" aria-label="축소">−</button>
+              <button class="viewer-zoom-btn" id="viewerZoomReset" aria-label="초기화">↺</button>
+            </div>
+            <p class="viewer-hint">
+              <span class="viewer-hint-icon" aria-hidden="true">↻</span>
+              드래그하거나 휠을 굴려 360°로 확인하세요
+            </p>
+          </div>
+
+          <aside class="viewer-card">
+            <div class="viewer-card-head">
+              <h3 class="viewer-card-title">세척 완두콩</h3>
+              <p class="viewer-card-farm">스마트팜 #07 평택</p>
+            </div>
+
+            <ul class="viewer-stats">
+              <li>
+                <span class="vs-label">수확시간</span>
+                <span class="vs-value">오늘 6:42</span>
+              </li>
+              <li>
+                <span class="vs-label">아삭함 복원력</span>
+                <span class="vs-value vs-accent">96<small>%</small></span>
+              </li>
+              <li>
+                <span class="vs-label">맛의 농도</span>
+                <span class="vs-value vs-accent">1.4 <small>x</small></span>
+              </li>
+              <li>
+                <span class="vs-label">추천 손질</span>
+                <span class="vs-value vs-mute">껍질 제거</span>
+              </li>
+            </ul>
+
+            <a href="#section-11" class="btn-mini magnetic">
+              <span>지금 구매하러 가기</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+    </div><!-- /.s4s5-bridge -->
+
+    <!-- ===== Section 9 : Live Logistics Tracker (route map + feed) ===== -->
+    <section class="section section-9" id="section-9">
+      <div class="section-inner">
+        <p class="eyebrow reveal-words">Live Logistics Tracker</p>
+        <h2 class="heading-xl reveal-words" data-delay="100">실시간으로 추적하는<br>오늘의 신선함.</h2>
+        <p class="subheading reveal-words" data-delay="300">스마트팜에서 출발한 채소가 어디까지 왔는지 한눈에 확인하세요.</p>
+
+        <div class="tracker-board fade-in" data-delay="500">
+          <!-- Route map card -->
+          <article class="tracker-map">
+            <div class="tracker-map-head">
+              <span class="tracker-map-eyebrow">Route Status</span>
+              <span class="tracker-map-time">
+                <span class="tracker-pulse" aria-hidden="true"></span>
+                Live · <span id="trackerClock">--:--:--</span>
+              </span>
+            </div>
+            <svg class="tracker-route" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%"   stop-color="#4DA47A"/>
+                  <stop offset="60%"  stop-color="#8FE3B5"/>
+                  <stop offset="100%" stop-color="#CDFFFA"/>
+                </linearGradient>
+                <pattern id="trackerGrid" width="60" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 60 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="600" height="320" fill="url(#trackerGrid)"/>
+              <path class="tracker-path-bg"
+                    d="M 70,260 C 140,180 240,110 310,190 C 380,270 460,140 530,70"/>
+              <path id="trackerPath" class="tracker-path-fill"
+                    d="M 70,260 C 140,180 240,110 310,190 C 380,270 460,140 530,70"/>
+
+              <g class="tracker-station">
+                <circle class="tracker-station-pulse" cx="70" cy="260" r="10"/>
+                <circle cx="70" cy="260" r="6"/>
+                <text x="70" y="290" text-anchor="middle">Smart Farm</text>
+              </g>
+              <g class="tracker-station">
+                <circle class="tracker-station-pulse" cx="310" cy="190" r="10"/>
+                <circle cx="310" cy="190" r="6"/>
+                <text x="310" y="220" text-anchor="middle">Packing Hub</text>
+              </g>
+              <g class="tracker-station">
+                <circle class="tracker-station-pulse" cx="530" cy="70" r="10"/>
+                <circle cx="530" cy="70" r="6"/>
+                <text x="530" y="50" text-anchor="middle">Fresh Locker</text>
+              </g>
+
+              <circle id="trackerVehicle" class="tracker-vehicle" cx="70" cy="260" r="7"/>
+            </svg>
+            <ul class="tracker-legend">
+              <li><span class="tlg-dot tlg-on"></span>도착 완료</li>
+              <li><span class="tlg-dot tlg-now"></span>이동 중</li>
+              <li><span class="tlg-dot tlg-pending"></span>대기</li>
+            </ul>
+          </article>
+
+          <!-- Activity stream card -->
+          <article class="tracker-feed">
+            <div class="tracker-feed-head">
+              <span class="tracker-feed-eyebrow">Activity Stream</span>
+              <span class="tracker-feed-title">방금 도착한 소식</span>
+            </div>
+            <ul class="tracker-feed-list" id="trackerFeed">
+              <li class="tfeed-item">
+                <span class="tfeed-time">방금</span>
+                <span class="tfeed-tag tfeed-tag-locker">락커 입고</span>
+                <span class="tfeed-text">여의도 #01 · 베이비 시금치 22팩</span>
+              </li>
+              <li class="tfeed-item">
+                <span class="tfeed-time">방금</span>
+                <span class="tfeed-tag tfeed-tag-locker">락커 입고</span>
+                <span class="tfeed-text">판교 #04 · 버터헤드 레터스 18팩</span>
+              </li>
+              <li class="tfeed-item">
+                <span class="tfeed-time">방금</span>
+                <span class="tfeed-tag tfeed-tag-pack">패킹 완료</span>
+                <span class="tfeed-text">분당 허브 · 샐러드 손질 완료</span>
+              </li>
+              <li class="tfeed-item">
+                <span class="tfeed-time">방금</span>
+                <span class="tfeed-tag tfeed-tag-route">출발</span>
+                <span class="tfeed-text">평택 #07 → 광화문 허브</span>
+              </li>
+              <li class="tfeed-item">
+                <span class="tfeed-time">방금</span>
+                <span class="tfeed-tag tfeed-tag-harvest">수확</span>
+                <span class="tfeed-text">스마트팜 #02 · 미니 청경채 240kg</span>
+              </li>
+              <li class="tfeed-item">
+                <span class="tfeed-time">방금</span>
+                <span class="tfeed-tag tfeed-tag-harvest">수확</span>
+                <span class="tfeed-text">스마트팜 #05 · 적상추 360kg</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Status tiles -->
+        <div class="tracker-status fade-in" data-delay="700">
+          <div class="tracker-status-card">
+            <p class="tsc-label">현재 운행 중인 차량</p>
+            <p class="tsc-value">14<span class="tsc-unit">대</span></p>
+          </div>
+          <div class="tracker-status-card">
+            <p class="tsc-label">오늘 도착 예정</p>
+            <p class="tsc-value">42<span class="tsc-unit">건</span></p>
+          </div>
+          <div class="tracker-status-card">
+            <p class="tsc-label">평균 유통 시간</p>
+            <p class="tsc-value">9<span class="tsc-unit">시간</span></p>
+          </div>
+          <div class="tracker-status-card">
+            <p class="tsc-label">활성 락커</p>
+            <p class="tsc-value">38<span class="tsc-unit">개소</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Section 10 : Live Logistics Tracker ===== -->
+    <section class="section section-10" id="section-10">
+      <div class="section-inner s10-wrap">
+        <header class="s10-header">
+          <p class="s10-eyebrow reveal-words">Live Logistic Traker</p>
+          <h2 class="s10-title reveal-words" data-delay="100">탄소는 덜어내고, 신선함을 당겼습니다.</h2>
+          <p class="s10-desc reveal-words" data-delay="300">절감된 유통 마진부터 탄소량까지, 실시간 리포트로 직접 확인.</p>
+        </header>
+
+        <div class="s10-grid fade-in" data-delay="500">
+          <article class="s10-card s10-card-chart">
+            <p class="s10-card-title">기존 유통대비 감소된<br>탄소량을 직관적으로 제시.</p>
+            <div class="s10-chart-frame">
+              <svg class="s10-chart-svg" viewBox="0 0 800 320" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="s10AreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(0,255,185,0.55)"/>
+                    <stop offset="100%" stop-color="rgba(0,255,185,0)"/>
+                  </linearGradient>
+                </defs>
+                <g class="s10-chart-grid">
+                  <line x1="60" y1="30"  x2="780" y2="30"/>
+                  <line x1="60" y1="92"  x2="780" y2="92"/>
+                  <line x1="60" y1="155" x2="780" y2="155"/>
+                  <line x1="60" y1="218" x2="780" y2="218"/>
+                  <line x1="60" y1="280" x2="780" y2="280"/>
+                </g>
+                <g class="s10-chart-axis">
+                  <text x="40" y="34"  text-anchor="end">100k</text>
+                  <text x="40" y="96"  text-anchor="end">75k</text>
+                  <text x="40" y="159" text-anchor="end">50k</text>
+                  <text x="40" y="222" text-anchor="end">25k</text>
+                  <text x="40" y="284" text-anchor="end">0</text>
+                </g>
+                <path class="s10-chart-area-prior"
+                      d="M 60 220 L 200 140 L 340 90 L 480 75 L 620 50 L 780 90 L 780 280 L 60 280 Z"/>
+                <!-- Animated group: rises from baseline (y=280) when .s10-card-chart gains .is-animated -->
+                <g class="s10-chart-graph">
+                  <path class="s10-chart-area-ours"
+                        d="M 60 200 L 200 165 L 340 215 L 480 195 L 620 235 L 780 260 L 780 280 L 60 280 Z"
+                        fill="url(#s10AreaGrad)"/>
+                  <path class="s10-chart-line-ours" vector-effect="non-scaling-stroke"
+                        d="M 60 200 L 200 165 L 340 215 L 480 195 L 620 235 L 780 260"/>
+                </g>
+              </svg>
+              <span class="s10-chart-pill">Our Service</span>
+            </div>
+          </article>
+
+          <article class="s10-card s10-card-points">
+            <p class="s10-card-title">줄어든 탄소만큼,<br>쌓이는 적립금</p>
+            <div class="s10-points-box">
+              <img src="images/Points-card.png" alt="보유 포인트 17,650P · 소멸 예정 100P" class="s10-points-img">
+            </div>
+            <img src="images/3dicons-dollar-dynamic-clay.png" class="s10-coin s10-coin-1" alt="" aria-hidden="true">
+            <img src="images/3dicons-dollar-dynamic-clay2.png" class="s10-coin s10-coin-2" alt="" aria-hidden="true">
+          </article>
+
+          <div class="s10-stat-row">
+            <article class="s10-card s10-card-stat">
+              <p class="s10-card-title">오늘 절감된 이동거리</p>
+              <div class="s10-stat-box">
+                <p class="s10-stat-label">오늘 절감한 이동거리</p>
+                <p class="s10-stat-value" id="s10-distance-value" data-base="3782"><span class="s10-stat-num">3,782</span><small>km</small></p>
+                <p class="s10-stat-delta"><span class="s10-stat-arrow" aria-hidden="true">▲</span>어제 대비 +6.2%</p>
+              </div>
+            </article>
+
+            <article class="s10-card s10-card-stat">
+              <p class="s10-card-title">누적 탄소 절감량</p>
+              <div class="s10-stat-box">
+                <p class="s10-stat-label">누적 탄소 절감량</p>
+                <p class="s10-stat-value" id="s10-carbon-value" data-base="250240"><span class="s10-stat-num">250,240</span><small>kg CO<sub>2</sub>eq</small></p>
+                <p class="s10-stat-delta s10-stat-live">실시간 업데이트 중</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Section 11 : Zero-prep Freshness (accordion gallery) ===== -->
+    <section class="section section-11 zero-section" id="section-11">
+      <img src="images/zero-blur-ellipse.svg" class="zero-blur-bg" alt="" aria-hidden="true">
+
+      <div class="section-inner zero-inner">
+        <header class="zero-header">
+          <p class="zero-eyebrow reveal-words">Zero-prep Freshness</p>
+          <h2 class="zero-title reveal-words" data-delay="100">똑똑한 손질 서비스로 가사<br>노동시간을 절감하고 편안함을 더하다.</h2>
+          <p class="zero-desc reveal-words" data-delay="300">정교한 손질 서비스로 가사 노동시간을 20분 절감하고 음식물 쓰레기 발생을 줄입니다.</p>
+        </header>
+
+        <div class="zero-gallery fade-in" data-delay="500">
+          <article class="zero-panel is-active" data-panel="1">
+            <div class="zero-panel-bg" style="background-image: url(images/zero-1.png);" aria-hidden="true"></div>
+            <div class="zero-panel-overlay" aria-hidden="true"></div>
+            <div class="zero-panel-content">
+              <span class="zero-panel-pill">Zero-friction</span>
+              <h3 class="zero-panel-title">퇴근 동선 위에 설계된 프레시 락커로<br>가장 자연스러운 픽업을 만들다.</h3>
+            </div>
+            <span class="zero-panel-num" aria-hidden="true">01</span>
+          </article>
+
+          <article class="zero-panel" data-panel="2">
+            <div class="zero-panel-bg" style="background-image: url(images/zero-2.png);" aria-hidden="true"></div>
+            <div class="zero-panel-overlay" aria-hidden="true"></div>
+            <div class="zero-panel-content">
+              <span class="zero-panel-pill">Zero-prep</span>
+              <h3 class="zero-panel-title">맞춤형 손질 서비스로 저녁<br>준비시간을 20분 단축시키다.</h3>
+            </div>
+            <span class="zero-panel-num" aria-hidden="true">02</span>
+          </article>
+
+          <article class="zero-panel" data-panel="3">
+            <div class="zero-panel-bg" style="background-image: url(images/zero-3.png);" aria-hidden="true"></div>
+            <div class="zero-panel-overlay" aria-hidden="true"></div>
+            <div class="zero-panel-content">
+              <span class="zero-panel-pill">Zero-waste</span>
+              <h3 class="zero-panel-title">음식물 쓰레기 최소화로<br>깔끔한 저녁시간을 만들다.</h3>
+            </div>
+            <span class="zero-panel-num" aria-hidden="true">03</span>
+          </article>
+
+          <article class="zero-panel" data-panel="4">
+            <div class="zero-panel-bg" style="background-image: url(images/zero-4.png);" aria-hidden="true"></div>
+            <div class="zero-panel-overlay" aria-hidden="true"></div>
+            <div class="zero-panel-content">
+              <span class="zero-panel-pill">Zero-loss</span>
+              <h3 class="zero-panel-title">진공 다회용기 사용으로 환경도 아끼고,<br>반납 후 적립금까지 똑똑하게.</h3>
+            </div>
+            <span class="zero-panel-num" aria-hidden="true">04</span>
+          </article>
+        </div>
+      </div>
+
+      <!-- Decorative wave (Figma 13:1732) — overlaps bottom half of panels, sits in expanded white space below -->
+      <div class="zero-wave" aria-hidden="true">
+        <img src="images/zero-wave-decor.svg" alt="" draggable="false">
+      </div>
+    </section>
+
+    <!-- ===== Section 12 : Get Started CTA ===== -->
+    <section class="section section-12 cta-section" id="section-12">
+      <div class="cta-bg" aria-hidden="true"></div>
+      <div class="section-inner cta-inner">
+        <p class="cta-eyebrow reveal-words">GET STARTED</p>
+        <h2 class="cta-title reveal-words" data-delay="100">이번 주 수확 상품을<br>먼저 받아보세요.</h2>
+        <p class="cta-desc reveal-words" data-delay="300">첫 주문은 무료, 우리 빌딩에 락커 설치 문의도 함께 받고 있어요.</p>
+
+        <div class="cta-buttons fade-in" data-delay="500">
+          <a href="#" class="cta-btn cta-btn-primary">
+            <span>사전 신청하기</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="#" class="cta-btn cta-btn-ghost">
+            <span>설치 문의하기</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <ul class="cta-stats fade-in stagger-children" data-delay="700">
+          <li class="cta-stat">
+            <p class="cta-stat-value">0<span class="cta-stat-unit">원</span></p>
+            <p class="cta-stat-label">첫 주문 배송비</p>
+          </li>
+          <li class="cta-stat">
+            <p class="cta-stat-value">9<span class="cta-stat-unit">시간</span></p>
+            <p class="cta-stat-label">수확→락커 평균</p>
+          </li>
+          <li class="cta-stat">
+            <p class="cta-stat-value">96<span class="cta-stat-unit">%</span></p>
+            <p class="cta-stat-label">아삭함 복원력</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-info">
+            <p class="footer-company">(주)Fresh Locker</p>
+            <p>대표 김이장 · 사업자등록번호 412-87-00219</p>
+            <p>04049 서울특별시 마포구 와우산로 49, 315호</p>
+            <p>고객센터 1644-0000 (평일 09:00–18:00)</p>
+            <p>제휴 문의 partner@freshlocker.kr</p>
+            <div class="footer-links">
+              <a href="#">서비스 이용약관</a>
+              <span class="footer-divider">|</span>
+              <a href="#">개인정보 처리방침</a>
+              <span class="footer-divider">|</span>
+              <a href="#">사업자정보 확인</a>
+            </div>
+          </div>
+
+          <div class="footer-actions">
+            <a href="#" class="btn-install magnetic">앱 설치하기</a>
+
+            <div class="footer-social">
+              <a href="#" aria-label="네이버" class="social-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/>
+                </svg>
+              </a>
+              <a href="#" aria-label="인스타그램" class="social-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+                </svg>
+              </a>
+              <a href="#" aria-label="트위터 X" class="social-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <small class="footer-copy">© 2026 Fresh Locker Inc. All rights reserved.</small>
+          <button class="btn-top" id="btnTop" aria-label="맨 위로 이동">↑</button>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script type="module" src="three-viewer.js"></script>
+</body>
+</html>
